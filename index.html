@@ -1,0 +1,1352 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coach Abdalla Wael | نظام متابعة المتدربين</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #0F1115;
+            color: #F8FAFC;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .lime-glow {
+            box-shadow: 0 0 24px rgba(200, 241, 53, 0.14);
+        }
+        .coach-img-backdrop {
+            background: radial-gradient(circle at 50% 60%, rgba(200, 241, 53, 0.2) 0%, rgba(23, 26, 33, 0.96) 72%);
+        }
+    </style>
+</head>
+<body class="min-h-screen selection:bg-[#C8F135] selection:text-[#0F1115]">
+
+    <!-- ======================= 1. بوابة الدخول الخاصة ======================= -->
+    <main id="login-view" class="min-h-screen flex items-center justify-center p-4">
+        <div class="w-full max-w-md bg-[#171A21] border border-[#262B36] rounded-3xl overflow-hidden shadow-2xl">
+            <div class="relative coach-img-backdrop border-b border-[#262B36] pt-6 px-6 flex items-end justify-between gap-3">
+                <div class="pb-6 flex-1 space-y-3">
+                    <div class="inline-flex items-center gap-2.5">
+                        <svg class="w-11 h-11 shrink-0" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="CAW Logo">
+                            <rect x="2" y="2" width="44" height="44" rx="14" fill="#0F1115" stroke="#C8F135" stroke-width="2.5"/>
+                            <rect x="9" y="18" width="4.5" height="12" rx="1.8" fill="#C8F135"/>
+                            <rect x="34.5" y="18" width="4.5" height="12" rx="1.8" fill="#C8F135"/>
+                            <text x="24" y="28.5" text-anchor="middle" fill="#FFFFFF" font-family="Cairo, sans-serif" font-weight="900" font-size="13">CAW</text>
+                        </svg>
+                        <div>
+                            <p class="text-[11px] font-extrabold text-[#C8F135] tracking-wide leading-tight">COACH ABDALLA WAEL</p>
+                            <p class="text-[10px] font-bold text-[#9CA3AF]">PRIVATE PORTAL</p>
+                        </div>
+                    </div>
+                    <div>
+                        <h1 class="text-xl sm:text-2xl font-black text-white leading-snug">بوابة المتدربين الخاصة</h1>
+                        <p class="text-[#9CA3AF] text-xs mt-1">مساحتك الشخصية لمتابعة جدولك وأوزانك والتزامك بدقة.</p>
+                    </div>
+                </div>
+                <div class="w-28 sm:w-32 shrink-0 flex items-end justify-center pb-2">
+                    <img
+                        src="473065.png"
+                        alt="Coach Abdalla Wael"
+                        class="w-full h-auto object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.65)] select-none"
+                        onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+                    >
+                    <div class="hidden w-20 h-20 mb-2 rounded-full bg-[#0F1115] border-2 border-[#C8F135] flex items-center justify-center shadow-lg">
+                        <span class="text-[#C8F135] font-black text-xl tracking-wider">CAW</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-6 sm:p-7 space-y-5">
+                <form id="login-form" class="space-y-4">
+                    <div>
+                        <label for="access-code-input" class="block text-xs font-extrabold text-slate-200 mb-2">أدخل كود الدخول الخاص بك</label>
+                        <input
+                            id="access-code-input"
+                            type="password"
+                            autocomplete="off"
+                            placeholder="••••••••"
+                            class="w-full bg-[#0F1115] border border-[#262B36] focus:border-[#C8F135] text-white placeholder:text-slate-600 rounded-2xl px-4 py-3.5 text-base font-black text-center tracking-[0.25em] uppercase outline-none transition"
+                        >
+                        <div class="flex items-center justify-between mt-2 px-1">
+                            <span class="text-[11px] text-[#9CA3AF] font-semibold">يتم تزويدك بالكود بشكل خاص من الكوتش</span>
+                            <button type="button" id="toggle-code-visibility" class="text-[11px] font-bold text-[#C8F135] hover:underline cursor-pointer">إظهار الكود</button>
+                        </div>
+                    </div>
+
+                    <p id="login-error" class="hidden bg-red-500/10 border border-red-500/30 text-red-400 rounded-xl py-2.5 px-3 text-xs font-bold text-center">
+                        كود الدخول غير صحيح، يرجى التأكد من الكود الخاص بك.
+                    </p>
+
+                    <button type="submit" class="w-full bg-[#C8F135] hover:bg-[#b5de24] active:scale-[0.99] text-[#0F1115] font-black py-3.5 rounded-2xl text-sm sm:text-base transition cursor-pointer shadow-lg">
+                        دخول
+                    </button>
+                </form>
+
+                <div class="pt-4 border-t border-[#262B36] text-center">
+                    <p class="text-[11px] text-[#9CA3AF] font-semibold flex items-center justify-center gap-1.5">
+                        <svg class="w-3.5 h-3.5 text-[#C8F135]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                        </svg>
+                        <span>بوابة خاصة ومعزولة — كل متدرب يرى جدوله فقط</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ======================= 2. واجهة العميل ======================= -->
+    <main id="client-view" class="hidden min-h-screen p-4 pb-16">
+        <div class="max-w-lg mx-auto space-y-4">
+            <header class="bg-[#171A21] border border-[#262B36] rounded-3xl p-5 shadow-xl space-y-4">
+                <div class="flex items-start justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <svg class="w-10 h-10 shrink-0" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="2" y="2" width="44" height="44" rx="14" fill="#0F1115" stroke="#C8F135" stroke-width="2.5"/>
+                            <rect x="9" y="18" width="4" height="12" rx="1.5" fill="#C8F135"/>
+                            <rect x="35" y="18" width="4" height="12" rx="1.5" fill="#C8F135"/>
+                            <text x="24" y="28.5" text-anchor="middle" fill="#FFFFFF" font-family="Cairo, sans-serif" font-weight="900" font-size="13">CAW</text>
+                        </svg>
+                        <div>
+                            <h1 id="client-name-heading" class="text-lg sm:text-xl font-black text-white leading-tight">أهلاً يا بطل</h1>
+                            <div class="flex flex-wrap items-center gap-1.5 mt-1">
+                                <span id="client-package-badge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full border bg-[#C8F135]/15 text-[#C8F135] border-[#C8F135]/30">الباقة</span>
+                                <span id="client-split-badge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full border bg-sky-500/15 text-sky-300 border-sky-500/30">النظام</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="button" class="logout-btn shrink-0 bg-[#0F1115] hover:bg-[#262B36] border border-[#262B36] text-slate-200 text-xs font-bold px-3 py-2 rounded-xl transition cursor-pointer">
+                        خروج
+                    </button>
+                </div>
+
+                <div class="coach-img-backdrop border border-[#262B36] rounded-2xl px-4 pt-3 flex items-end justify-between gap-3 overflow-hidden">
+                    <div class="pb-3.5 flex-1">
+                        <p id="client-motivation-badge" class="inline-block text-[10px] font-black text-[#0F1115] bg-[#C8F135] px-2.5 py-0.5 rounded-full mb-1.5">مستمر في التقدم</p>
+                        <p id="client-motivation-text" class="text-xs font-extrabold text-white leading-relaxed">كمّل تمرينك اليوم بنفس التركيز!</p>
+                        <div class="mt-2.5">
+                            <div class="flex justify-between items-center text-[11px] font-bold mb-1">
+                                <span class="text-slate-300">نسبة الالتزام</span>
+                                <span id="client-progress-text" class="text-[#C8F135] font-black">0%</span>
+                            </div>
+                            <div class="w-full bg-[#0F1115] rounded-full h-2 overflow-hidden border border-[#262B36]">
+                                <div id="client-progress-bar" class="bg-[#C8F135] h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="w-24 sm:w-28 shrink-0 flex items-end justify-center pb-2">
+                        <img
+                            id="client-coach-img"
+                            src="473073.png"
+                            alt="Coach"
+                            class="w-full h-auto object-contain drop-shadow-[0_6px_14px_rgba(0,0,0,0.6)]"
+                            onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+                        >
+                        <div class="hidden w-16 h-16 mb-1 rounded-full bg-[#0F1115] border-2 border-[#C8F135] flex items-center justify-center">
+                            <span class="text-[#C8F135] font-black text-base">CAW</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="client-coach-note-box" class="hidden bg-[#C8F135]/10 border border-[#C8F135]/30 rounded-2xl p-3">
+                    <p class="text-[11px] font-extrabold text-[#C8F135] mb-0.5">📌 ملاحظة الكوتش:</p>
+                    <p id="client-coach-note-text" class="text-xs text-slate-200 leading-relaxed font-semibold"></p>
+                </div>
+            </header>
+
+            <nav id="client-day-tabs" aria-label="أيام التمرين" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></nav>
+
+            <section id="client-exercises-list" class="space-y-3"></section>
+
+            <div class="pt-2">
+                <button type="button" id="client-send-wa" class="w-full bg-white hover:bg-slate-200 active:scale-[0.99] text-[#0F1115] font-black py-4 rounded-2xl transition shadow-xl cursor-pointer flex items-center justify-center gap-2.5 text-sm sm:text-base">
+                    <svg class="w-5 h-5 fill-[#0F1115]" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.12c-.24.68-1.42 1.3-1.95 1.38-.5.07-1.12.1-1.8-.11-.41-.13-.94-.31-1.62-.6-2.85-1.23-4.71-4.12-4.85-4.31-.14-.19-1.16-1.54-1.16-2.94 0-1.4.73-2.09.99-2.37.26-.28.57-.35.76-.35.19 0 .38 0 .55.01.18.01.42-.07.65.49.24.57.82 1.99.89 2.13.07.14.12.31.02.5-.1.19-.14.31-.28.48-.14.16-.3.37-.43.49-.14.14-.29.3-.12.58.16.28.73 1.21 1.57 1.96 1.08.96 1.99 1.26 2.27 1.4.28.14.45.12.61-.07.17-.19.71-.83.9-1.12.19-.28.38-.24.64-.14.26.09 1.66.78 1.94.92.28.14.47.21.54.33.07.12.07.68-.17 1.36z"/>
+                    </svg>
+                    <span>إرسال تقرير الالتزام للكوتش</span>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- ======================= 3. لوحة تحكم الكوتش ======================= -->
+    <main id="coach-view" class="hidden min-h-screen p-4 pb-16">
+        <div class="max-w-5xl mx-auto space-y-5">
+            <header class="coach-img-backdrop border border-[#262B36] rounded-3xl px-5 sm:px-7 pt-5 shadow-xl flex flex-col sm:flex-row sm:items-end justify-between gap-4 overflow-hidden">
+                <div class="pb-5 space-y-3 flex-1">
+                    <div class="flex items-center gap-3">
+                        <svg class="w-11 h-11 shrink-0" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="2" y="2" width="44" height="44" rx="14" fill="#0F1115" stroke="#C8F135" stroke-width="2.5"/>
+                            <rect x="9" y="18" width="4" height="12" rx="1.5" fill="#C8F135"/>
+                            <rect x="35" y="18" width="4" height="12" rx="1.5" fill="#C8F135"/>
+                            <text x="24" y="28.5" text-anchor="middle" fill="#FFFFFF" font-family="Cairo, sans-serif" font-weight="900" font-size="13">CAW</text>
+                        </svg>
+                        <div>
+                            <span class="inline-block bg-[#C8F135]/15 text-[#C8F135] border border-[#C8F135]/30 font-extrabold text-[10px] px-2.5 py-0.5 rounded-full">
+                                Coach Admin Dashboard
+                            </span>
+                            <h1 class="text-xl sm:text-2xl font-black text-white mt-0.5">إدارة المتدربين والجداول</h1>
+                        </div>
+                    </div>
+                    <p class="text-[#9CA3AF] text-xs sm:text-sm max-w-xl">أضف العملاء، انسخ أكوادهم السرية، وعدّل أيام التمرين والتمارين لكل عميل مباشرة من هنا.</p>
+                    <div class="flex flex-wrap items-center gap-2 pt-1">
+                        <button type="button" id="open-add-client-btn" class="bg-[#C8F135] hover:bg-[#b5de24] text-[#0F1115] font-black text-xs sm:text-sm px-4 py-2.5 rounded-xl transition cursor-pointer shadow-md">
+                            + إضافة عميل جديد
+                        </button>
+                        <button type="button" id="reset-demo-btn" class="bg-[#0F1115] hover:bg-[#262B36] border border-[#262B36] text-slate-300 text-xs font-bold px-3.5 py-2.5 rounded-xl transition cursor-pointer">
+                            إعادة ضبط تجريبي
+                        </button>
+                        <button type="button" class="logout-btn bg-[#0F1115] hover:bg-red-500/15 hover:text-red-300 hover:border-red-500/30 border border-[#262B36] text-slate-200 text-xs font-bold px-3.5 py-2.5 rounded-xl transition cursor-pointer">
+                            خروج
+                        </button>
+                    </div>
+                </div>
+                <div class="hidden sm:flex w-36 shrink-0 items-end justify-center pb-2">
+                    <img
+                        src="473069.png"
+                        alt="Coach Abdalla Wael"
+                        class="w-full h-auto object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.65)]"
+                        onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+                    >
+                    <div class="hidden w-24 h-24 mb-2 rounded-full bg-[#0F1115] border-2 border-[#C8F135] flex items-center justify-center shadow-lg">
+                        <span class="text-[#C8F135] font-black text-2xl">CAW</span>
+                    </div>
+                </div>
+            </header>
+
+            <section class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                <div class="bg-[#171A21] border border-[#262B36] rounded-2xl p-4 sm:p-5">
+                    <p class="text-xs font-bold text-[#9CA3AF]">إجمالي العملاء</p>
+                    <p id="stat-total-clients" class="text-3xl font-black text-white mt-1">0</p>
+                </div>
+                <div class="bg-[#171A21] border border-[#262B36] rounded-2xl p-4 sm:p-5">
+                    <p class="text-xs font-bold text-[#9CA3AF]">متوسط الالتزام</p>
+                    <p id="stat-avg-adherence" class="text-3xl font-black text-[#C8F135] mt-1">0%</p>
+                </div>
+                <div class="bg-[#171A21] border border-[#262B36] rounded-2xl p-4 sm:p-5">
+                    <p class="text-xs font-bold text-[#9CA3AF]">البرامج النشطة</p>
+                    <p id="stat-active-programs" class="text-3xl font-black text-white mt-1">0</p>
+                </div>
+            </section>
+
+            <section class="space-y-3">
+                <div class="flex items-center justify-between px-1">
+                    <h2 class="text-base font-extrabold text-white">قائمة العملاء (الأكواد مرئية للكوتش فقط)</h2>
+                    <span id="clients-count-label" class="text-xs text-[#9CA3AF] font-bold"></span>
+                </div>
+                <div id="coach-clients-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+            </section>
+        </div>
+    </main>
+
+    <!-- ======================= 4. شاشة إدارة البروفايل والتمارين ======================= -->
+    <main id="coach-builder-view" class="hidden min-h-screen p-4 pb-20">
+        <div class="max-w-4xl mx-auto space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <button type="button" id="back-to-dashboard-btn" class="bg-[#171A21] hover:bg-[#1F242D] border border-[#262B36] text-white text-xs sm:text-sm font-extrabold px-4 py-2.5 rounded-xl transition cursor-pointer">
+                    → الرجوع لقائمة العملاء
+                </button>
+                <span class="text-xs font-extrabold text-[#C8F135] bg-[#C8F135]/10 border border-[#C8F135]/30 px-3 py-1 rounded-full">
+                    تعديل مباشر بدون كود
+                </span>
+            </div>
+
+            <section class="bg-[#171A21] border border-[#262B36] rounded-3xl p-5 sm:p-6 shadow-xl space-y-4">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-lg font-black text-white">بيانات البروفايل الأساسية</h2>
+                    <span id="builder-adherence-pill" class="text-xs font-black bg-[#0F1115] border border-[#262B36] text-[#C8F135] px-3 py-1 rounded-full">0% التزام</span>
+                </div>
+
+                <form id="builder-profile-form" class="space-y-3.5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 mb-1">اسم المتدرب</label>
+                            <input id="edit-client-name" type="text" required class="w-full bg-[#0F1115] border border-[#262B36] focus:border-[#C8F135] text-white rounded-xl px-3.5 py-2.5 text-sm outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 mb-1">كود الدخول السري</label>
+                            <input id="edit-client-code" type="text" required class="w-full bg-[#0F1115] border border-[#262B36] focus:border-[#C8F135] text-white uppercase tracking-wider rounded-xl px-3.5 py-2.5 text-sm outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 mb-1">الباقة</label>
+                            <select id="edit-client-package" class="w-full bg-[#0F1115] border border-[#262B36] focus:border-[#C8F135] text-white rounded-xl px-3.5 py-2.5 text-sm outline-none">
+                                <option value="البداية (شهر)">البداية (شهر)</option>
+                                <option value="المحترف (3 شهور)">المحترف (3 شهور)</option>
+                                <option value="النخبة (6 شهور)">النخبة (6 شهور)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 mb-1">اسم النظام</label>
+                            <input id="edit-client-split" type="text" required class="w-full bg-[#0F1115] border border-[#262B36] focus:border-[#C8F135] text-white rounded-xl px-3.5 py-2.5 text-sm outline-none">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 mb-1">ملاحظة الكوتش للعميل</label>
+                        <textarea id="edit-client-note" rows="2" placeholder="اكتب توجيهاتك للعميل هنا..." class="w-full bg-[#0F1115] border border-[#262B36] focus:border-[#C8F135] text-white rounded-xl px-3.5 py-2.5 text-sm outline-none resize-none"></textarea>
+                    </div>
+                    <p id="builder-profile-error" class="hidden text-xs font-bold text-red-400"></p>
+                    <button type="submit" class="bg-[#C8F135] hover:bg-[#b5de24] text-[#0F1115] font-black text-xs sm:text-sm px-5 py-2.5 rounded-xl transition cursor-pointer">
+                        حفظ تعديلات البروفايل
+                    </button>
+                </form>
+            </section>
+
+            <section class="bg-[#171A21] border border-[#262B36] rounded-3xl p-5 shadow-xl space-y-3">
+                <h2 class="text-sm font-black text-white">⚡ اختصارات سريعة للكوتش</h2>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" id="apply-tpl-ppl" class="bg-[#0F1115] hover:border-[#C8F135] border border-[#262B36] text-white text-xs font-bold px-3.5 py-2 rounded-xl transition cursor-pointer">
+                        تطبيق قالب Push / Pull / Legs
+                    </button>
+                    <button type="button" id="apply-tpl-arnold" class="bg-[#0F1115] hover:border-[#C8F135] border border-[#262B36] text-white text-xs font-bold px-3.5 py-2 rounded-xl transition cursor-pointer">
+                        تطبيق قالب Arnold Split
+                    </button>
+                    <button type="button" id="apply-tpl-ul" class="bg-[#0F1115] hover:border-[#C8F135] border border-[#262B36] text-white text-xs font-bold px-3.5 py-2 rounded-xl transition cursor-pointer">
+                        تطبيق قالب Upper / Lower
+                    </button>
+                    <div class="flex items-center gap-1.5 mr-auto">
+                        <select id="copy-from-client-select" class="bg-[#0F1115] border border-[#262B36] text-white text-xs font-bold rounded-xl px-3 py-2 outline-none"></select>
+                        <button type="button" id="copy-from-client-btn" class="bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/30 text-sky-300 text-xs font-extrabold px-3 py-2 rounded-xl transition cursor-pointer">
+                            نسخ جدوله
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-3 px-1">
+                    <h2 class="text-lg font-black text-white">أيام التمرين والتمارين</h2>
+                    <form id="add-day-form" class="flex items-center gap-2 w-full sm:w-auto">
+                        <input id="new-day-name" type="text" required placeholder="اسم اليوم (مثلاً: اليوم 1 - Push)" class="flex-1 sm:w-60 bg-[#171A21] border border-[#262B36] focus:border-[#C8F135] text-white rounded-xl px-3.5 py-2 text-xs sm:text-sm outline-none">
+                        <button type="submit" class="shrink-0 bg-[#C8F135] hover:bg-[#b5de24] text-[#0F1115] font-black text-xs sm:text-sm px-4 py-2 rounded-xl transition cursor-pointer">
+                            + إضافة يوم
+                        </button>
+                    </form>
+                </div>
+                <div id="builder-days-container" class="space-y-4"></div>
+            </section>
+        </div>
+    </main>
+
+    <!-- ======================= مودال إضافة عميل جديد ======================= -->
+    <div id="add-client-modal" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm z-40 flex items-center justify-center p-4">
+        <div class="bg-[#171A21] border border-[#262B36] rounded-3xl w-full max-w-md shadow-2xl overflow-hidden max-h-[90vh] overflow-y-auto">
+            <div class="p-5 border-b border-[#262B36] flex items-center justify-between">
+                <h3 class="text-lg font-black text-white">إضافة عميل جديد</h3>
+                <button type="button" id="close-add-modal" class="bg-[#0F1115] hover:bg-[#262B36] text-slate-300 font-bold text-xs px-3 py-1.5 rounded-xl cursor-pointer">إغلاق</button>
+            </div>
+            <form id="add-client-form" class="p-5 space-y-3.5">
+                <div>
+                    <label for="new-client-name" class="block text-xs font-bold text-slate-300 mb-1">اسم العميل</label>
+                    <input id="new-client-name" type="text" required placeholder="مثال: عمر خالد" class="w-full bg-[#0F1115] border border-[#262B36] focus:border-[#C8F135] text-white rounded-xl px-3.5 py-2.5 text-sm outline-none">
+                </div>
+                <div>
+                    <label for="new-client-code" class="block text-xs font-bold text-slate-300 mb-1">كود الدخول الخاص (فريد)</label>
+                    <input id="new-client-code" type="text" required placeholder="مثال: OMR404" class="w-full bg-[#0F1115] border border-[#262B36] focus:border-[#C8F135] text-white uppercase tracking-wider rounded-xl px-3.5 py-2.5 text-sm outline-none">
+                </div>
+                <div>
+                    <label for="new-client-package" class="block text-xs font-bold text-slate-300 mb-1">الباقة</label>
+                    <select id="new-client-package" class="w-full bg-[#0F1115] border border-[#262B36] focus:border-[#C8F135] text-white rounded-xl px-3.5 py-2.5 text-sm outline-none">
+                        <option value="البداية (شهر)">البداية (شهر)</option>
+                        <option value="المحترف (3 شهور)">المحترف (3 شهور)</option>
+                        <option value="النخبة (6 شهور)">النخبة (6 شهور)</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="new-client-template" class="block text-xs font-bold text-slate-300 mb-1">قالب الجدول المبدئي</label>
+                    <select id="new-client-template" class="w-full bg-[#0F1115] border border-[#262B36] focus:border-[#C8F135] text-white rounded-xl px-3.5 py-2.5 text-sm outline-none">
+                        <option value="empty">فارغ (إضافة يدوية)</option>
+                        <option value="ppl">Push / Pull / Legs</option>
+                        <option value="arnold">Arnold Split</option>
+                        <option value="ul">Upper / Lower</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="new-client-note" class="block text-xs font-bold text-slate-300 mb-1">ملاحظة الكوتش (اختياري)</label>
+                    <textarea id="new-client-note" rows="2" placeholder="توجيهات مبدئية للعميل..." class="w-full bg-[#0F1115] border border-[#262B36] focus:border-[#C8F135] text-white rounded-xl px-3.5 py-2.5 text-sm outline-none resize-none"></textarea>
+                </div>
+                <p id="add-client-error" class="hidden text-xs font-bold text-red-400"></p>
+                <button type="submit" class="w-full bg-[#C8F135] hover:bg-[#b5de24] text-[#0F1115] font-black py-3 rounded-xl text-sm transition cursor-pointer">
+                    إنشاء بروفايل العميل
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ======================= مودال إضافة/تعديل تمرين ======================= -->
+    <div id="exercise-modal" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm z-40 flex items-center justify-center p-4">
+        <div class="bg-[#171A21] border border-[#262B36] rounded-3xl w-full max-w-md shadow-2xl overflow-hidden">
+            <div class="p-5 border-b border-[#262B36] flex items-center justify-between">
+                <h3 id="exercise-modal-title" class="text-lg font-black text-white">إضافة تمرين جديد</h3>
+                <button type="button" id="close-ex-modal" class="bg-[#0F1115] hover:bg-[#262B36] text-slate-300 font-bold text-xs px-3 py-1.5 rounded-xl cursor-pointer">إغلاق</button>
+            </div>
+            <form id="exercise-modal-form" class="p-5 space-y-3.5">
+                <input type="hidden" id="ex-modal-day-id">
+                <input type="hidden" id="ex-modal-ex-id">
+                <div>
+                    <label for="ex-modal-name" class="block text-xs font-bold text-slate-300 mb-1">اسم التمرين</label>
+                    <input id="ex-modal-name" type="text" required placeholder="مثال: Barbell Bench Press" class="w-full bg-[#0F1115] border border-[#262B36] focus:border-[#C8F135] text-white rounded-xl px-3.5 py-2.5 text-sm outline-none">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label for="ex-modal-sets" class="block text-xs font-bold text-slate-300 mb-1">عدد المجموعات</label>
+                        <input id="ex-modal-sets" type="number" min="1" max="20" required value="3" class="w-full bg-[#0F1115] border border-[#262B36] focus:border-[#C8F135] text-white rounded-xl px-3.5 py-2.5 text-sm outline-none">
+                    </div>
+                    <div>
+                        <label for="ex-modal-target-reps" class="block text-xs font-bold text-slate-300 mb-1">العدّات المستهدفة</label>
+                        <input id="ex-modal-target-reps" type="text" required placeholder="10-12" class="w-full bg-[#0F1115] border border-[#262B36] focus:border-[#C8F135] text-white rounded-xl px-3.5 py-2.5 text-sm outline-none">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label for="ex-modal-weight" class="block text-xs font-bold text-slate-300 mb-1">الوزن (كجم)</label>
+                        <input id="ex-modal-weight" type="number" step="0.5" min="0" required value="20" class="w-full bg-[#0F1115] border border-[#262B36] focus:border-[#C8F135] text-white rounded-xl px-3.5 py-2.5 text-sm outline-none">
+                    </div>
+                    <div>
+                        <label for="ex-modal-reps" class="block text-xs font-bold text-slate-300 mb-1">آخر عدّات منفذة</label>
+                        <input id="ex-modal-reps" type="number" min="1" max="100" required value="10" class="w-full bg-[#0F1115] border border-[#262B36] focus:border-[#C8F135] text-white rounded-xl px-3.5 py-2.5 text-sm outline-none">
+                    </div>
+                </div>
+                <button type="submit" class="w-full bg-[#C8F135] hover:bg-[#b5de24] text-[#0F1115] font-black py-3 rounded-xl text-sm transition cursor-pointer">
+                    حفظ التمرين
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- إشعار Toast -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-[#C8F135] text-[#0F1115] font-extrabold text-xs px-4 py-2.5 rounded-full shadow-2xl opacity-0 pointer-events-none transition-all duration-300 z-50">
+        تم الحفظ
+    </div>
+
+    <script>
+        const STORAGE_KEY = 'coach_abdalla_wael_v4';
+        const COACH_CODE = 'COACH2026';
+        const COACH_WA_NUMBER = '201146347343';
+
+        function uid(prefix) {
+            return prefix + '_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+        }
+
+        function formatNum(val) {
+            return parseFloat(Number(val).toFixed(1));
+        }
+
+        function copyTextFallback(text) {
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            temp.style.position = 'fixed';
+            temp.style.opacity = '0';
+            document.body.appendChild(temp);
+            temp.select();
+            try {
+                document.execCommand('copy');
+                showToast('تم نسخ الكود: ' + text);
+            } catch (err) {
+                showToast('الكود: ' + text);
+            }
+            document.body.removeChild(temp);
+        }
+
+        function buildPplDays(prefillDone) {
+            let count = 0;
+            const makeEx = (name, sets, targetReps, weight, reps) => {
+                count++;
+                return { id: uid('ex'), name, sets, targetReps, weight, reps, done: count <= prefillDone };
+            };
+            return [
+                {
+                    id: uid('day'),
+                    title: 'اليوم 1 - Push (دفع)',
+                    exercises: [
+                        makeEx('Barbell Bench Press', 4, '8-10', 60, 12),
+                        makeEx('Incline Dumbbell Press', 3, '10-12', 22.5, 10),
+                        makeEx('Overhead Shoulder Press', 3, '8-10', 40, 9),
+                        makeEx('Lateral Raises', 4, '12-15', 10, 12),
+                        makeEx('Triceps Rope Pushdown', 3, '12-15', 25, 12)
+                    ]
+                },
+                {
+                    id: uid('day'),
+                    title: 'اليوم 2 - Pull (سحب)',
+                    exercises: [
+                        makeEx('Lat Pulldown', 4, '10-12', 55, 12),
+                        makeEx('Seated Cable Row', 3, '10-12', 50, 10),
+                        makeEx('Face Pulls', 3, '12-15', 20, 14),
+                        makeEx('Barbell Bicep Curl', 3, '10-12', 25, 10),
+                        makeEx('Hammer Curls', 3, '12', 12.5, 12)
+                    ]
+                },
+                {
+                    id: uid('day'),
+                    title: 'اليوم 3 - Legs (رجل)',
+                    exercises: [
+                        makeEx('Barbell Squat', 4, '8-10', 80, 10),
+                        makeEx('Romanian Deadlift', 3, '10-12', 70, 10),
+                        makeEx('Leg Press', 3, '10-12', 120, 12),
+                        makeEx('Leg Extension', 3, '12-15', 40, 12),
+                        makeEx('Standing Calf Raises', 4, '15', 45, 15)
+                    ]
+                }
+            ];
+        }
+
+        function buildArnoldDays(prefillDone) {
+            let count = 0;
+            const makeEx = (name, sets, targetReps, weight, reps) => {
+                count++;
+                return { id: uid('ex'), name, sets, targetReps, weight, reps, done: count <= prefillDone };
+            };
+            return [
+                {
+                    id: uid('day'),
+                    title: 'اليوم 1 - Chest & Back',
+                    exercises: [
+                        makeEx('Flat Barbell Bench Press', 4, '8-10', 65, 12),
+                        makeEx('Incline Dumbbell Press', 3, '10-12', 25, 12),
+                        makeEx('Lat Pulldown', 4, '10-12', 55, 10),
+                        makeEx('Barbell Bent-Over Row', 3, '10-12', 60, 11),
+                        makeEx('Cable Crossovers', 3, '12-15', 15, 12)
+                    ]
+                },
+                {
+                    id: uid('day'),
+                    title: 'اليوم 2 - Shoulders & Arms',
+                    exercises: [
+                        makeEx('Dumbbell Shoulder Press', 4, '8-10', 20, 10),
+                        makeEx('Arnold Press', 3, '10-12', 15, 12),
+                        makeEx('Lateral Raises', 4, '12-15', 10, 12),
+                        makeEx('EZ-Bar Bicep Curl', 3, '10-12', 30, 10),
+                        makeEx('Skull Crushers', 3, '10-12', 25, 11)
+                    ]
+                },
+                {
+                    id: uid('day'),
+                    title: 'اليوم 3 - Legs',
+                    exercises: [
+                        makeEx('Barbell Squat', 4, '8-10', 85, 10),
+                        makeEx('Hip Thrust', 3, '10-12', 70, 12),
+                        makeEx('Walking Lunges', 3, '12', 15, 12),
+                        makeEx('Leg Curl', 3, '10-12', 35, 10),
+                        makeEx('Calf Raises', 4, '15', 45, 15)
+                    ]
+                }
+            ];
+        }
+
+        function buildUpperLowerDays(prefillDone) {
+            let count = 0;
+            const makeEx = (name, sets, targetReps, weight, reps) => {
+                count++;
+                return { id: uid('ex'), name, sets, targetReps, weight, reps, done: count <= prefillDone };
+            };
+            return [
+                {
+                    id: uid('day'),
+                    title: 'اليوم 1 - Upper Body (علوي)',
+                    exercises: [
+                        makeEx('Dumbbell Bench Press', 4, '8-12', 22.5, 10),
+                        makeEx('Lat Pulldown', 4, '10-12', 50, 12),
+                        makeEx('Seated Shoulder Press', 3, '10-12', 15, 10),
+                        makeEx('Cable Row', 3, '10-12', 45, 11),
+                        makeEx('Triceps Extension', 3, '12', 20, 12)
+                    ]
+                },
+                {
+                    id: uid('day'),
+                    title: 'اليوم 2 - Lower Body (سفلي)',
+                    exercises: [
+                        makeEx('Goblet Squat', 4, '10-12', 24, 12),
+                        makeEx('Romanian Deadlift', 3, '10-12', 50, 10),
+                        makeEx('Leg Press', 3, '12', 90, 10),
+                        makeEx('Seated Leg Curl', 3, '12', 30, 12),
+                        makeEx('Calf Raises', 4, '15', 35, 15)
+                    ]
+                }
+            ];
+        }
+
+        function cloneDaysWithNewIds(days) {
+            return (days || []).map(day => ({
+                id: uid('day'),
+                title: day.title,
+                exercises: (day.exercises || []).map(ex => ({
+                    id: uid('ex'),
+                    name: ex.name,
+                    sets: parseInt(ex.sets, 10) || 3,
+                    targetReps: ex.targetReps || '10-12',
+                    weight: parseFloat(ex.weight) || 0,
+                    reps: parseInt(ex.reps, 10) || 10,
+                    done: false
+                }))
+            }));
+        }
+
+        function getDefaultClients() {
+            return [
+                {
+                    id: 'client_ahmed',
+                    name: 'أحمد محمد',
+                    code: 'PPL101',
+                    package: 'المحترف (3 شهور)',
+                    splitName: 'Push / Pull / Legs',
+                    note: 'ركز على التحكم في النزول في تمرين البنش',
+                    days: buildPplDays(7)
+                },
+                {
+                    id: 'client_youssef',
+                    name: 'يوسف علي',
+                    code: 'ARN202',
+                    package: 'النخبة (6 شهور)',
+                    splitName: 'Arnold Split',
+                    note: 'ممتاز في الالتزام، زود الوزن في الصدر',
+                    days: buildArnoldDays(12)
+                },
+                {
+                    id: 'client_kareem',
+                    name: 'كريم حسن',
+                    code: 'UL303',
+                    package: 'البداية (شهر)',
+                    splitName: 'Upper / Lower',
+                    note: 'بداية قوية، حافظ على 3-4 أيام تمرين',
+                    days: buildUpperLowerDays(4)
+                }
+            ];
+        }
+
+        let clients = [];
+        let activeSession = null;
+        let activeClientDayId = null;
+        let editingClientId = null;
+        let toastTimer = null;
+
+        function loadData() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        clients = parsed;
+                        return;
+                    }
+                }
+            } catch (e) {
+                console.error(e);
+            }
+            clients = getDefaultClients();
+            saveData();
+        }
+
+        function saveData() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(clients));
+            } catch (e) {
+                console.error(e);
+            }
+        }
+
+        function showToast(msg) {
+            const el = document.getElementById('toast');
+            el.textContent = msg;
+            el.classList.remove('opacity-0', 'pointer-events-none');
+            el.classList.add('opacity-100');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                el.classList.remove('opacity-100');
+                el.classList.add('opacity-0', 'pointer-events-none');
+            }, 2200);
+        }
+
+        function getClientStats(client) {
+            let total = 0;
+            let done = 0;
+            (client.days || []).forEach(d => {
+                (d.exercises || []).forEach(ex => {
+                    total++;
+                    if (ex.done) done++;
+                });
+            });
+            const pct = total ? Math.round((done / total) * 100) : 0;
+            return { total, done, pct };
+        }
+
+        function getSuggestion(weight, reps) {
+            if (reps >= 12) {
+                const nextW = formatNum(parseFloat(weight) + 2.5);
+                return {
+                    text: '🔥 ممتاز! وصلت لـ ' + reps + ' عدّة — المرة الجاية زوّد الوزن لـ ' + nextW + ' كجم (+2.5)',
+                    classes: 'bg-[#C8F135]/15 text-[#C8F135] border-[#C8F135]/40'
+                };
+            }
+            return {
+                text: '💪 كمّل على ' + formatNum(weight) + ' كجم وحاول توصل لـ 12 عدّة قبل الزيادة',
+                classes: 'bg-[#0F1115] text-[#9CA3AF] border-[#262B36]'
+            };
+        }
+
+        function showView(viewId) {
+            ['login-view', 'client-view', 'coach-view', 'coach-builder-view'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            document.getElementById(viewId).classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function attemptLogin(rawCode) {
+            const code = (rawCode || '').trim().toUpperCase();
+            const errEl = document.getElementById('login-error');
+            errEl.classList.add('hidden');
+
+            if (!code) {
+                errEl.classList.remove('hidden');
+                return;
+            }
+
+            if (code === COACH_CODE) {
+                activeSession = { role: 'coach' };
+                renderCoachDashboard();
+                showView('coach-view');
+                return;
+            }
+
+            const client = clients.find(c => c.code.toUpperCase() === code);
+            if (client) {
+                activeSession = { role: 'client', clientId: client.id };
+                activeClientDayId = client.days.length ? client.days[0].id : null;
+                renderClientView();
+                showView('client-view');
+                return;
+            }
+
+            errEl.classList.remove('hidden');
+        }
+
+        function getActiveClient() {
+            if (!activeSession || activeSession.role !== 'client') return null;
+            return clients.find(c => c.id === activeSession.clientId) || null;
+        }
+
+        function renderClientView() {
+            const client = getActiveClient();
+            if (!client) return;
+
+            const stats = getClientStats(client);
+            document.getElementById('client-name-heading').textContent = 'أهلاً ' + client.name;
+            document.getElementById('client-package-badge').textContent = 'باقة ' + client.package;
+            document.getElementById('client-split-badge').textContent = client.splitName;
+
+            const coachImg = document.getElementById('client-coach-img');
+            const fallback = coachImg.nextElementSibling;
+            const motBadge = document.getElementById('client-motivation-badge');
+            const motText = document.getElementById('client-motivation-text');
+
+            coachImg.classList.remove('hidden');
+            fallback.classList.add('hidden');
+            if (stats.pct >= 80) {
+                coachImg.src = '473062.png';
+                motBadge.textContent = 'أداء استثنائي 🔥';
+                motText.textContent = 'عاش يا بطل! التزامك ممتاز جداً، استمر على نفس القوة.';
+            } else {
+                coachImg.src = '473073.png';
+                motBadge.textContent = 'في التمرين 💪';
+                motText.textContent = 'ركّز في كل مجموعة وسجّل أوزانك بدقة عشان تتطور.';
+            }
+
+            const noteBox = document.getElementById('client-coach-note-box');
+            if (client.note && client.note.trim()) {
+                document.getElementById('client-coach-note-text').textContent = client.note.trim();
+                noteBox.classList.remove('hidden');
+            } else {
+                noteBox.classList.add('hidden');
+            }
+
+            document.getElementById('client-progress-text').textContent = stats.pct + '% (' + stats.done + '/' + stats.total + ')';
+            document.getElementById('client-progress-bar').style.width = stats.pct + '%';
+
+            const tabsEl = document.getElementById('client-day-tabs');
+            tabsEl.innerHTML = '';
+
+            if (!client.days.length) {
+                document.getElementById('client-exercises-list').innerHTML =
+                    '<div class="bg-[#171A21] border border-[#262B36] rounded-2xl p-8 text-center text-sm text-[#9CA3AF]">لم يضف الكوتش أيام تمرين لك بعد.</div>';
+                return;
+            }
+
+            if (!client.days.some(d => d.id === activeClientDayId)) {
+                activeClientDayId = client.days[0].id;
+            }
+
+            client.days.forEach(day => {
+                const isActive = day.id === activeClientDayId;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.textContent = day.title;
+                btn.className = isActive
+                    ? 'shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold border transition cursor-pointer bg-[#C8F135] text-[#0F1115] border-[#C8F135]'
+                    : 'shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold border transition cursor-pointer bg-[#171A21] text-slate-300 border-[#262B36] hover:border-[#C8F135]/50';
+                btn.addEventListener('click', () => {
+                    activeClientDayId = day.id;
+                    renderClientView();
+                });
+                tabsEl.appendChild(btn);
+            });
+
+            const activeDay = client.days.find(d => d.id === activeClientDayId);
+            const listEl = document.getElementById('client-exercises-list');
+            listEl.innerHTML = '';
+
+            if (!activeDay.exercises.length) {
+                listEl.innerHTML =
+                    '<div class="bg-[#171A21] border border-[#262B36] rounded-2xl p-6 text-center text-xs text-[#9CA3AF]">لا توجد تمارين مضافة في هذا اليوم حالياً.</div>';
+                return;
+            }
+
+            activeDay.exercises.forEach(ex => {
+                const sug = getSuggestion(ex.weight, ex.reps);
+                const card = document.createElement('article');
+                card.className = 'bg-[#171A21] border ' + (ex.done ? 'border-[#C8F135]/60 lime-glow' : 'border-[#262B36]') + ' rounded-2xl p-4 space-y-3 transition-all';
+                card.innerHTML =
+                    '<label class="flex items-start gap-3 cursor-pointer">' +
+                        '<input type="checkbox" ' + (ex.done ? 'checked' : '') + ' data-action="toggle" data-ex-id="' + ex.id + '" class="mt-0.5 w-5 h-5 shrink-0 accent-[#C8F135] rounded cursor-pointer">' +
+                        '<div class="flex-1 min-w-0">' +
+                            '<h3 class="font-extrabold text-sm sm:text-base text-white ' + (ex.done ? 'line-through text-slate-400' : '') + '">' + ex.name + '</h3>' +
+                            '<p class="text-[11px] font-bold text-[#C8F135]/90 mt-0.5">' + (ex.sets || 3) + ' مجموعات × ' + (ex.targetReps || '10-12') + ' عدّة</p>' +
+                        '</div>' +
+                    '</label>' +
+                    '<div class="grid grid-cols-2 gap-2.5">' +
+                        '<div class="bg-[#0F1115] border border-[#262B36] rounded-xl p-2 flex items-center justify-between">' +
+                            '<button type="button" data-action="dec-weight" data-ex-id="' + ex.id + '" class="w-8 h-8 rounded-lg bg-[#171A21] hover:bg-[#262B36] text-white font-black text-xs flex items-center justify-center transition cursor-pointer">-2.5</button>' +
+                            '<div class="text-center leading-tight">' +
+                                '<span class="block text-[10px] text-[#9CA3AF] font-bold">الوزن</span>' +
+                                '<span class="text-xs sm:text-sm font-black text-white">' + formatNum(ex.weight) + ' <span class="text-[10px] text-[#9CA3AF]">كجم</span></span>' +
+                            '</div>' +
+                            '<button type="button" data-action="inc-weight" data-ex-id="' + ex.id + '" class="w-8 h-8 rounded-lg bg-[#171A21] hover:bg-[#C8F135] hover:text-[#0F1115] text-white font-black text-xs flex items-center justify-center transition cursor-pointer">+2.5</button>' +
+                        '</div>' +
+                        '<div class="bg-[#0F1115] border border-[#262B36] rounded-xl p-2 flex items-center justify-between gap-2">' +
+                            '<span class="text-[10px] text-[#9CA3AF] font-bold pr-1">العدّات</span>' +
+                            '<input type="number" min="1" max="100" value="' + ex.reps + '" data-action="edit-reps" data-ex-id="' + ex.id + '" class="w-16 bg-[#171A21] border border-[#262B36] focus:border-[#C8F135] text-white text-center font-black text-sm rounded-lg py-1 outline-none">' +
+                        '</div>' +
+                    '</div>' +
+                    '<div class="text-xs font-bold border rounded-xl px-3.5 py-2.5 leading-relaxed ' + sug.classes + '">' + sug.text + '</div>';
+                listEl.appendChild(card);
+            });
+        }
+
+        function renderCoachDashboard() {
+            const totalClients = clients.length;
+            let sumPct = 0;
+            let activePrograms = 0;
+
+            clients.forEach(c => {
+                const s = getClientStats(c);
+                sumPct += s.pct;
+                if (c.days && c.days.length > 0) activePrograms++;
+            });
+
+            const avgPct = totalClients ? Math.round(sumPct / totalClients) : 0;
+
+            document.getElementById('stat-total-clients').textContent = totalClients;
+            document.getElementById('stat-avg-adherence').textContent = avgPct + '%';
+            document.getElementById('stat-active-programs').textContent = activePrograms;
+            document.getElementById('clients-count-label').textContent = totalClients + ' متدرب';
+
+            const grid = document.getElementById('coach-clients-grid');
+            grid.innerHTML = '';
+
+            if (!clients.length) {
+                grid.innerHTML =
+                    '<div class="md:col-span-2 bg-[#171A21] border border-[#262B36] rounded-3xl p-8 text-center text-sm text-[#9CA3AF]">لا يوجد عملاء حالياً. اضغط «+ إضافة عميل جديد» لإنشاء أول بروفايل.</div>';
+                return;
+            }
+
+            clients.forEach(c => {
+                const s = getClientStats(c);
+                const card = document.createElement('article');
+                card.className = 'bg-[#171A21] border border-[#262B36] hover:border-[#C8F135]/40 rounded-3xl p-5 space-y-4 transition shadow-lg';
+                card.innerHTML =
+                    '<div class="flex items-start justify-between gap-2">' +
+                        '<div>' +
+                            '<h3 class="text-lg font-black text-white">' + c.name + '</h3>' +
+                            '<div class="flex flex-wrap items-center gap-1.5 mt-1.5">' +
+                                '<button type="button" data-copy-code="' + c.code + '" title="اضغط لنسخ الكود" class="copy-code-btn text-[11px] font-black tracking-wider bg-[#0F1115] hover:border-[#C8F135] border border-[#262B36] text-[#C8F135] px-2.5 py-0.5 rounded-lg transition cursor-pointer">' + c.code + ' 📋</button>' +
+                                '<span class="text-[11px] font-extrabold bg-[#C8F135]/15 text-[#C8F135] border border-[#C8F135]/30 px-2.5 py-0.5 rounded-full">' + c.package + '</span>' +
+                                '<span class="text-[11px] font-extrabold bg-sky-500/15 text-sky-300 border border-sky-500/30 px-2.5 py-0.5 rounded-full">' + c.splitName + '</span>' +
+                            '</div>' +
+                        '</div>' +
+                        '<span class="text-xs font-bold text-[#9CA3AF] shrink-0">' + s.done + '/' + s.total + ' تمرين</span>' +
+                    '</div>' +
+                    '<div class="bg-[#0F1115] rounded-2xl p-3 border border-[#262B36]">' +
+                        '<div class="flex justify-between text-xs font-bold mb-1.5">' +
+                            '<span class="text-slate-300">نسبة الالتزام</span>' +
+                            '<span class="text-[#C8F135] font-black">' + s.pct + '%</span>' +
+                        '</div>' +
+                        '<div class="w-full bg-[#171A21] rounded-full h-2 overflow-hidden border border-[#262B36]">' +
+                            '<div class="bg-[#C8F135] h-full rounded-full transition-all duration-300" style="width: ' + s.pct + '%"></div>' +
+                        '</div>' +
+                    '</div>' +
+                    '<div class="flex items-center gap-2 pt-1">' +
+                        '<button type="button" data-manage-id="' + c.id + '" class="manage-client-btn flex-1 bg-[#C8F135] hover:bg-[#b5de24] text-[#0F1115] font-black text-xs sm:text-sm py-2.5 rounded-xl transition cursor-pointer">إدارة البروفايل والتمارين</button>' +
+                        '<button type="button" data-delete-id="' + c.id + '" class="delete-client-btn bg-[#0F1115] hover:bg-red-500/20 hover:text-red-300 hover:border-red-500/30 border border-[#262B36] text-slate-300 font-bold text-xs px-3.5 py-2.5 rounded-xl transition cursor-pointer">حذف</button>' +
+                    '</div>';
+                grid.appendChild(card);
+            });
+        }
+
+        function getEditingClient() {
+            return clients.find(c => c.id === editingClientId) || null;
+        }
+
+        function renderBuilderView() {
+            const client = getEditingClient();
+            if (!client) {
+                showView('coach-view');
+                renderCoachDashboard();
+                return;
+            }
+
+            const stats = getClientStats(client);
+            document.getElementById('builder-adherence-pill').textContent = stats.pct + '% التزام (' + stats.done + '/' + stats.total + ')';
+            document.getElementById('edit-client-name').value = client.name;
+            document.getElementById('edit-client-code').value = client.code;
+            document.getElementById('edit-client-package').value = client.package;
+            document.getElementById('edit-client-split').value = client.splitName;
+            document.getElementById('edit-client-note').value = client.note || '';
+            document.getElementById('builder-profile-error').classList.add('hidden');
+
+            const copySelect = document.getElementById('copy-from-client-select');
+            copySelect.innerHTML = '';
+            const others = clients.filter(c => c.id !== client.id);
+            if (!others.length) {
+                const opt = document.createElement('option');
+                opt.value = '';
+                opt.textContent = 'لا يوجد عملاء آخرون';
+                copySelect.appendChild(opt);
+                document.getElementById('copy-from-client-btn').disabled = true;
+            } else {
+                document.getElementById('copy-from-client-btn').disabled = false;
+                others.forEach(o => {
+                    const opt = document.createElement('option');
+                    opt.value = o.id;
+                    opt.textContent = 'نسخ من: ' + o.name;
+                    copySelect.appendChild(opt);
+                });
+            }
+
+            const container = document.getElementById('builder-days-container');
+            container.innerHTML = '';
+
+            if (!client.days.length) {
+                container.innerHTML =
+                    '<div class="bg-[#171A21] border border-[#262B36] rounded-3xl p-8 text-center text-sm text-[#9CA3AF]">لا توجد أيام تمرين بعد. أضف يوماً جديداً أو اضغط على أحد القوالب الجاهزة بالأعلى.</div>';
+                return;
+            }
+
+            client.days.forEach(day => {
+                const dayCard = document.createElement('div');
+                dayCard.className = 'bg-[#171A21] border border-[#262B36] rounded-3xl p-4 sm:p-5 space-y-3 shadow-lg';
+
+                let exRowsHtml = '';
+                if (!day.exercises.length) {
+                    exRowsHtml = '<p class="text-xs text-[#9CA3AF] text-center py-3">لا توجد تمارين في هذا اليوم بعد.</p>';
+                } else {
+                    day.exercises.forEach(ex => {
+                        exRowsHtml +=
+                            '<div class="bg-[#0F1115] border border-[#262B36] rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2">' +
+                                '<div class="flex items-center gap-2.5 min-w-0">' +
+                                    '<span class="text-sm shrink-0">' + (ex.done ? '✅' : '⏳') + '</span>' +
+                                    '<div class="min-w-0">' +
+                                        '<p class="text-xs sm:text-sm font-extrabold text-white truncate">' + ex.name + '</p>' +
+                                        '<p class="text-[11px] text-[#9CA3AF] font-bold">' +
+                                            '<span class="text-[#C8F135]">' + (ex.sets || 3) + '×' + (ex.targetReps || '10-12') + '</span>' +
+                                            ' | الوزن: <span class="text-white">' + formatNum(ex.weight) + ' كجم</span>' +
+                                            ' | آخر عدّات: <span class="text-white">' + ex.reps + '</span>' +
+                                        '</p>' +
+                                    '</div>' +
+                                '</div>' +
+                                '<div class="flex items-center gap-1.5 mr-auto">' +
+                                    '<button type="button" data-action="edit-ex" data-day-id="' + day.id + '" data-ex-id="' + ex.id + '" class="bg-[#171A21] hover:bg-[#C8F135] hover:text-[#0F1115] border border-[#262B36] text-slate-200 text-[11px] font-bold px-2.5 py-1.5 rounded-lg transition cursor-pointer">تعديل</button>' +
+                                    '<button type="button" data-action="delete-ex" data-day-id="' + day.id + '" data-ex-id="' + ex.id + '" class="bg-[#171A21] hover:bg-red-500/20 hover:text-red-300 border border-[#262B36] text-red-400 text-[11px] font-bold px-2.5 py-1.5 rounded-lg transition cursor-pointer">حذف</button>' +
+                                '</div>' +
+                            '</div>';
+                    });
+                }
+
+                dayCard.innerHTML =
+                    '<div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#262B36] pb-3">' +
+                        '<h3 class="text-sm sm:text-base font-black text-[#C8F135]">' + day.title + '</h3>' +
+                        '<div class="flex items-center gap-2">' +
+                            '<button type="button" data-action="add-ex" data-day-id="' + day.id + '" class="bg-[#C8F135]/15 hover:bg-[#C8F135] hover:text-[#0F1115] border border-[#C8F135]/30 text-[#C8F135] text-xs font-extrabold px-3 py-1.5 rounded-xl transition cursor-pointer">+ إضافة تمرين</button>' +
+                            '<button type="button" data-action="delete-day" data-day-id="' + day.id + '" class="bg-[#0F1115] hover:bg-red-500/20 hover:text-red-300 border border-[#262B36] text-slate-300 text-xs font-bold px-3 py-1.5 rounded-xl transition cursor-pointer">حذف اليوم</button>' +
+                        '</div>' +
+                    '</div>' +
+                    '<div class="space-y-2">' + exRowsHtml + '</div>';
+                container.appendChild(dayCard);
+            });
+        }
+
+        // ======================= ربط الأحداث =======================
+        document.getElementById('toggle-code-visibility').addEventListener('click', function() {
+            const input = document.getElementById('access-code-input');
+            if (input.type === 'password') {
+                input.type = 'text';
+                this.textContent = 'إخفاء الكود';
+            } else {
+                input.type = 'password';
+                this.textContent = 'إظهار الكود';
+            }
+        });
+
+        document.getElementById('login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            attemptLogin(document.getElementById('access-code-input').value);
+        });
+
+        document.querySelectorAll('.logout-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                activeSession = null;
+                editingClientId = null;
+                const input = document.getElementById('access-code-input');
+                input.value = '';
+                input.type = 'password';
+                document.getElementById('toggle-code-visibility').textContent = 'إظهار الكود';
+                document.getElementById('login-error').classList.add('hidden');
+                showView('login-view');
+            });
+        });
+
+        document.getElementById('client-exercises-list').addEventListener('click', function(e) {
+            const btn = e.target.closest('button[data-action]');
+            if (!btn) return;
+            const client = getActiveClient();
+            if (!client) return;
+            const day = client.days.find(d => d.id === activeClientDayId);
+            if (!day) return;
+
+            const action = btn.dataset.action;
+            const exId = btn.dataset.exId;
+            day.exercises = day.exercises.map(ex => {
+                if (ex.id !== exId) return ex;
+                if (action === 'inc-weight') return { ...ex, weight: formatNum(parseFloat(ex.weight) + 2.5) };
+                if (action === 'dec-weight') return { ...ex, weight: Math.max(0, formatNum(parseFloat(ex.weight) - 2.5)) };
+                return ex;
+            });
+            saveData();
+            renderClientView();
+        });
+
+        document.getElementById('client-exercises-list').addEventListener('change', function(e) {
+            const target = e.target;
+            const client = getActiveClient();
+            if (!client) return;
+            const day = client.days.find(d => d.id === activeClientDayId);
+            if (!day) return;
+
+            const exId = target.dataset.exId;
+            if (target.dataset.action === 'toggle') {
+                day.exercises = day.exercises.map(ex => ex.id === exId ? { ...ex, done: target.checked } : ex);
+                saveData();
+                renderClientView();
+            } else if (target.dataset.action === 'edit-reps') {
+                const val = Math.max(1, parseInt(target.value, 10) || 1);
+                day.exercises = day.exercises.map(ex => ex.id === exId ? { ...ex, reps: val } : ex);
+                saveData();
+                renderClientView();
+            }
+        });
+
+        document.getElementById('client-send-wa').addEventListener('click', function() {
+            const client = getActiveClient();
+            if (!client) return;
+            const stats = getClientStats(client);
+            const activeDay = client.days.find(d => d.id === activeClientDayId);
+            const targetDays = activeDay ? [activeDay] : client.days;
+
+            let msg = client.name + '\nنسبة الالتزام: ' + stats.pct + '%\n\n';
+            targetDays.forEach(day => {
+                day.exercises.forEach(ex => {
+                    msg += ex.name + ': ' + formatNum(ex.weight) + ' كجم × ' + ex.reps + ' عدّات\n';
+                });
+            });
+
+            const waUrl = 'https://wa.me/' + COACH_WA_NUMBER + '?text=' + encodeURIComponent(msg.trim());
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+        });
+
+        document.getElementById('coach-clients-grid').addEventListener('click', function(e) {
+            const copyBtn = e.target.closest('.copy-code-btn');
+            if (copyBtn) {
+                copyTextFallback(copyBtn.dataset.copyCode);
+                return;
+            }
+            const manageBtn = e.target.closest('.manage-client-btn');
+            if (manageBtn) {
+                editingClientId = manageBtn.dataset.manageId;
+                renderBuilderView();
+                showView('coach-builder-view');
+                return;
+            }
+            const delBtn = e.target.closest('.delete-client-btn');
+            if (delBtn) {
+                const id = delBtn.dataset.deleteId;
+                clients = clients.filter(c => c.id !== id);
+                saveData();
+                renderCoachDashboard();
+                showToast('تم حذف العميل');
+            }
+        });
+
+        document.getElementById('back-to-dashboard-btn').addEventListener('click', () => {
+            editingClientId = null;
+            renderCoachDashboard();
+            showView('coach-view');
+        });
+
+        document.getElementById('builder-profile-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const client = getEditingClient();
+            if (!client) return;
+
+            const newName = document.getElementById('edit-client-name').value.trim();
+            const newCode = document.getElementById('edit-client-code').value.trim().toUpperCase();
+            const newPkg = document.getElementById('edit-client-package').value;
+            const newSplit = document.getElementById('edit-client-split').value.trim();
+            const newNote = document.getElementById('edit-client-note').value.trim();
+            const errEl = document.getElementById('builder-profile-error');
+
+            if (newCode === COACH_CODE || clients.some(c => c.id !== client.id && c.code.toUpperCase() === newCode)) {
+                errEl.textContent = 'هذا الكود مستخدم بالفعل لعميل آخر أو للكوتش.';
+                errEl.classList.remove('hidden');
+                return;
+            }
+
+            errEl.classList.add('hidden');
+            client.name = newName;
+            client.code = newCode;
+            client.package = newPkg;
+            client.splitName = newSplit;
+            client.note = newNote;
+            saveData();
+            renderBuilderView();
+            showToast('تم حفظ بيانات البروفايل');
+        });
+
+        document.getElementById('apply-tpl-ppl').addEventListener('click', () => {
+            const client = getEditingClient();
+            if (!client) return;
+            client.days = buildPplDays(0);
+            client.splitName = 'Push / Pull / Legs';
+            saveData();
+            renderBuilderView();
+            showToast('تم تطبيق قالب Push / Pull / Legs');
+        });
+
+        document.getElementById('apply-tpl-arnold').addEventListener('click', () => {
+            const client = getEditingClient();
+            if (!client) return;
+            client.days = buildArnoldDays(0);
+            client.splitName = 'Arnold Split';
+            saveData();
+            renderBuilderView();
+            showToast('تم تطبيق قالب Arnold Split');
+        });
+
+        document.getElementById('apply-tpl-ul').addEventListener('click', () => {
+            const client = getEditingClient();
+            if (!client) return;
+            client.days = buildUpperLowerDays(0);
+            client.splitName = 'Upper / Lower';
+            saveData();
+            renderBuilderView();
+            showToast('تم تطبيق قالب Upper / Lower');
+        });
+
+        document.getElementById('copy-from-client-btn').addEventListener('click', () => {
+            const client = getEditingClient();
+            const sourceId = document.getElementById('copy-from-client-select').value;
+            if (!client || !sourceId) return;
+            const source = clients.find(c => c.id === sourceId);
+            if (!source) return;
+
+            client.days = cloneDaysWithNewIds(source.days);
+            client.splitName = source.splitName;
+            saveData();
+            renderBuilderView();
+            showToast('تم نسخ جدول ' + source.name);
+        });
+
+        document.getElementById('add-day-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const client = getEditingClient();
+            if (!client) return;
+            const title = document.getElementById('new-day-name').value.trim();
+            if (!title) return;
+
+            client.days.push({ id: uid('day'), title, exercises: [] });
+            saveData();
+            this.reset();
+            renderBuilderView();
+            showToast('تمت إضافة اليوم الجديد');
+        });
+
+        document.getElementById('builder-days-container').addEventListener('click', function(e) {
+            const btn = e.target.closest('button[data-action]');
+            if (!btn) return;
+            const client = getEditingClient();
+            if (!client) return;
+
+            const action = btn.dataset.action;
+            const dayId = btn.dataset.dayId;
+            const exId = btn.dataset.exId;
+            const day = client.days.find(d => d.id === dayId);
+            if (!day) return;
+
+            if (action === 'delete-day') {
+                client.days = client.days.filter(d => d.id !== dayId);
+                saveData();
+                renderBuilderView();
+                showToast('تم حذف اليوم');
+            } else if (action === 'delete-ex') {
+                day.exercises = day.exercises.filter(ex => ex.id !== exId);
+                saveData();
+                renderBuilderView();
+                showToast('تم حذف التمرين');
+            } else if (action === 'add-ex') {
+                document.getElementById('exercise-modal-title').textContent = 'إضافة تمرين جديد';
+                document.getElementById('ex-modal-day-id').value = dayId;
+                document.getElementById('ex-modal-ex-id').value = '';
+                document.getElementById('ex-modal-name').value = '';
+                document.getElementById('ex-modal-sets').value = '3';
+                document.getElementById('ex-modal-target-reps').value = '10-12';
+                document.getElementById('ex-modal-weight').value = '20';
+                document.getElementById('ex-modal-reps').value = '10';
+                document.getElementById('exercise-modal').classList.remove('hidden');
+            } else if (action === 'edit-ex') {
+                const ex = day.exercises.find(item => item.id === exId);
+                if (!ex) return;
+                document.getElementById('exercise-modal-title').textContent = 'تعديل التمرين';
+                document.getElementById('ex-modal-day-id').value = dayId;
+                document.getElementById('ex-modal-ex-id').value = exId;
+                document.getElementById('ex-modal-name').value = ex.name;
+                document.getElementById('ex-modal-sets').value = ex.sets || 3;
+                document.getElementById('ex-modal-target-reps').value = ex.targetReps || '10-12';
+                document.getElementById('ex-modal-weight').value = ex.weight;
+                document.getElementById('ex-modal-reps').value = ex.reps;
+                document.getElementById('exercise-modal').classList.remove('hidden');
+            }
+        });
+
+        document.getElementById('close-ex-modal').addEventListener('click', () => {
+            document.getElementById('exercise-modal').classList.add('hidden');
+        });
+
+        document.getElementById('exercise-modal-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const client = getEditingClient();
+            if (!client) return;
+
+            const dayId = document.getElementById('ex-modal-day-id').value;
+            const exId = document.getElementById('ex-modal-ex-id').value;
+            const name = document.getElementById('ex-modal-name').value.trim();
+            const sets = parseInt(document.getElementById('ex-modal-sets').value, 10) || 3;
+            const targetReps = document.getElementById('ex-modal-target-reps').value.trim() || '10-12';
+            const weight = parseFloat(document.getElementById('ex-modal-weight').value) || 0;
+            const reps = parseInt(document.getElementById('ex-modal-reps').value, 10) || 10;
+
+            const day = client.days.find(d => d.id === dayId);
+            if (!day) return;
+
+            if (exId) {
+                day.exercises = day.exercises.map(ex => ex.id === exId ? { ...ex, name, sets, targetReps, weight, reps } : ex);
+                showToast('تم تعديل التمرين');
+            } else {
+                day.exercises.push({ id: uid('ex'), name, sets, targetReps, weight, reps, done: false });
+                showToast('تمت إضافة التمرين');
+            }
+
+            saveData();
+            document.getElementById('exercise-modal').classList.add('hidden');
+            renderBuilderView();
+        });
+
+        document.getElementById('open-add-client-btn').addEventListener('click', () => {
+            document.getElementById('add-client-error').classList.add('hidden');
+            document.getElementById('add-client-modal').classList.remove('hidden');
+        });
+
+        document.getElementById('close-add-modal').addEventListener('click', () => {
+            document.getElementById('add-client-modal').classList.add('hidden');
+        });
+
+        document.getElementById('add-client-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('new-client-name').value.trim();
+            const code = document.getElementById('new-client-code').value.trim().toUpperCase();
+            const pkg = document.getElementById('new-client-package').value;
+            const template = document.getElementById('new-client-template').value;
+            const note = document.getElementById('new-client-note').value.trim();
+            const errEl = document.getElementById('add-client-error');
+
+            if (code === COACH_CODE || clients.some(c => c.code.toUpperCase() === code)) {
+                errEl.textContent = 'هذا الكود مستخدم بالفعل، يرجى اختيار كود آخر.';
+                errEl.classList.remove('hidden');
+                return;
+            }
+
+            let splitName = 'برنامج مخصص';
+            let days = [];
+            if (template === 'ppl') {
+                splitName = 'Push / Pull / Legs';
+                days = buildPplDays(0);
+            } else if (template === 'arnold') {
+                splitName = 'Arnold Split';
+                days = buildArnoldDays(0);
+            } else if (template === 'ul') {
+                splitName = 'Upper / Lower';
+                days = buildUpperLowerDays(0);
+            }
+
+            const newClient = {
+                id: uid('client'),
+                name,
+                code,
+                package: pkg,
+                splitName,
+                note,
+                days
+            };
+
+            clients.push(newClient);
+            saveData();
+            this.reset();
+            document.getElementById('add-client-modal').classList.add('hidden');
+            editingClientId = newClient.id;
+            renderBuilderView();
+            showView('coach-builder-view');
+            showToast('تم إنشاء بروفايل ' + name);
+        });
+
+        document.getElementById('reset-demo-btn').addEventListener('click', () => {
+            clients = getDefaultClients();
+            saveData();
+            renderCoachDashboard();
+            showToast('تمت إعادة ضبط البيانات التجريبية');
+        });
+
+        loadData();
+        showView('login-view');
+    </script>
+</body>
+</html>
